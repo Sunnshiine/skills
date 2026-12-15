@@ -5,42 +5,36 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
-and explore new ideas, skip fixes to code being replaced.
+Before auditing, address outstanding PR comments, fix known issues, and run
+checks (skip fixes to code being replaced).
 
-Bring in three delegates to help with the user's request, usually for review
-or feedback. Use the latest Claude Opus, Fable, and Sonnet models, at high
-reasoning effort. If the user's instructions name council members, use those.
+Run three read-only delegates in parallel (the latest Claude Opus, Fable, and
+Sonnet at high reasoning effort, or whichever models the user names). All three
+models come from one vendor and can share blind spots, so give each delegate a
+different angle: user-facing behavior and visuals, correctness and
+regressions, or scope and simplicity.
 
-In T3 Code, use `orchestrator_capabilities` to resolve the models, then
-`delegate_task` to start one delegate per model in parallel. Elsewhere, use
-the harness's subagent tools. If a member is unavailable, report it instead of
-substituting.
+For code reviews or `council N`, ask each delegate for a score out of 10. Tell
+them to flag low-value or redundant tests and not deduct points for missing
+permanent tests on narrow fixes or UI polish when proof is provided.
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. All three models come from one vendor and can share
-blind spots, so give each delegate a different angle: user-facing behavior and
-visuals, correctness and regressions, or scope and simplicity. Collect their
-responses and summarize the useful findings, disagreements, and recommended
-next steps.
+## Running rounds
 
-Do not wait idle. When a result arrives, check its findings against the code
-at once and decide what to fix while the other delegates run. Do not edit
-files while a delegate still reviews the same checkout. If the user's
-instructions mark a delegate as non-blocking, do not wait for it; treat a
-late result as feedback and do not record its score.
+- Verify each delegate's findings against the code as results arrive, but do
+  not edit files until all delegates finish the round.
+- Fix real bugs and run fresh rounds until every delegate hits `N/10` (or is
+  satisfied), for at most 3 rounds unless the user asks for more. Stop early if
+  a round returns only nits. If the cap ends the loop, report what is still
+  open. The cap is not approval.
+- Fight scope creep: never add tests or helpers just to chase nits or higher
+  scores. If the PR size starts to grow meaningfully from review changes, stop
+  immediately and check with the user.
 
-For a code review, ask each delegate for a score out of 10.
-Tell code-review delegates not to deduct points for missing permanent tests on
-narrow fixes, UI polish, or exotic edges when the author provides verification
-proof, and to flag low-value or redundant new tests in the diff.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+## Reporting
 
-If the work ends in a pull request, put the results in the PR description,
-under the `## Evidence` section of the `pr` skill's template:
+Report all results in the thread. If a PR is open, edit the PR description (do
+not post a comment), putting this table under the `## Evidence` section of the
+`pr` skill's template:
 
 ```markdown
 **Council review.** Rounds: 2
@@ -52,16 +46,4 @@ under the `## Evidence` section of the `pr` skill's template:
 | Claude Sonnet | 7/10 | 9/10 |
 ```
 
-If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue until all delegates are satisfied with the outcome, for
-at most 3 rounds unless the user asks for more. Stop early if a round returns
-only nits. If the cap ends the loop, report what is still open. The cap is not
-approval.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited. Never add tests or extract helpers solely to satisfy
-optional nits or chase a higher score once real bugs are fixed.
+Write `no score` if a delegate omits one; never invent a score.
