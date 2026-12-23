@@ -50,7 +50,7 @@
       "url": "https://github.com/mattpocock/skills",
       "ref": "main",
       "rename_prefix": "matt-",
-      "skills": ["skills/engineering/*", "skills/productivity/*", "skills/in-progress/chief-of-staff"],
+      "skills": ["skills/engineering/*", "skills/productivity/*", "skills/in-progress/ea"],
       "exclude": ["skills/engineering/prototype", "skills/productivity/to-questionnaire"],
       "agents": [],
       "license": "LICENSE"
