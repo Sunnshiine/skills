@@ -192,10 +192,18 @@ install_instructions() {
   local claude_md="$HOME/.claude/CLAUDE.md" codex_md="$HOME/.codex/AGENTS.md"
   local line="@$repo/config/global-instructions.md"
   mkdir -p "$HOME/.claude" "$HOME/.codex"
-  if ! grep -qxF "$line" "$claude_md" 2>/dev/null; then
-    if [ -s "$claude_md" ]; then printf '\n' >>"$claude_md"; fi
-    echo "$line" >>"$claude_md"
-  fi
+  touch "$claude_md"
+  # Another checkout of this repo may have added its own import, so keep one and point it here.
+  awk -v line="$line" '
+    /^@\/.*\/config\/global-instructions\.md$/ {
+      if (seen++) { dropped = 1; next }
+      $0 = line
+    }
+    dropped && $0 == "" { next }
+    { dropped = 0; print }
+    END { if (!seen) { if (NR) print ""; print line } }
+  ' "$claude_md" >"$tmp/claude.md"
+  cmp -s "$tmp/claude.md" "$claude_md" || cp "$tmp/claude.md" "$claude_md"
 
   { echo "$BLOCK_BEGIN"; cat "$repo/config/global-instructions.md"; echo "$BLOCK_END"; } >"$tmp/block"
   if [ -f "$codex_md" ] && grep -qxF "$BLOCK_BEGIN" "$codex_md"; then
