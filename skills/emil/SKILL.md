@@ -30,6 +30,7 @@ For a whole app or product, run the playbook at `../poteto-mode/playbooks/autopi
 - **emil-forms-and-inputs.** Forms, inputs, buttons, validation, submit behavior.
 - **emil-marketing-pages.** Landing pages, blogs, docs sites, changelogs.
 - **emil-mobile-native.** A web app that must feel installed on a phone: 100vh, input zoom, tap highlights, the notch, the software keyboard, PWAs. Without the course, use **mobile-native**.
+- **ui-research.** Before building, how the best products and open-source components solve a UI question, measured and turned into one recommendation.
 - **emil-prototype.** Several versions of a UI piece to flip between, before the design is decided. Without the course, use **prototype**.
 - **emil-get-creative.** Only a mood or vibe, no spec: research the visual language, then build a generator.
 - **emil-build-a-tool.** Re-prompting keeps missing an artifact: build the small tool that produces it.
