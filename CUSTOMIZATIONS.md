@@ -17,6 +17,7 @@
 - Adds the Animation pass playbook (`playbooks/animation-pass.md`): Emil's find-animation-opportunities → animate → review-animations chain.
 - Adds the Autopilot-design playbook (`playbooks/autopilot-design.md`): design pass → vertical slice → full app → craft pass → stress pass → release prep through Emil's skills, stacking with Autopilot-stack.
 - Autopilot-design vertical slice and full-app passes read Emil's `gestures` skill.
+- Autopilot-design design pass reads Emil's `ui-research` skill.
 - Autopilot-full playbook states Sunny's grant to squash and merge cleared PRs, and owners carry it in their briefs.
 - Adds `scripts/catchup` (`check`, `carry`, `radar`) with `scripts/catchup.test`: the one source of rebase and verdict-carry decisions. It fetches a remote-tracking base first, and radar skips ancestor pairs and merges stacked pairs from their own merge base.
 - Autopilot-full step 2 drops the code-ready rebase; owners rebase only on a `catchup check` conflict or a trunk-caused CI failure.

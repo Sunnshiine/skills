@@ -5,7 +5,7 @@ Read the **emil** skill first. It says where each skill below lives and when eac
 Run the passes in order, and meet each pass's criterion before starting the next. In each pass, read every named skill before working, and skip one only when its **emil** entry doesn't apply to this project. Translate web-specific guidance to the target platform by keeping the principle and swapping the mechanism.
 
 1. **Design pass.** Decide the direction and write `DESIGN.md`: palette, type, shapes, surfaces, motion, and voice.
-   - Skills: `emil-product-thinking`, `emil-get-creative`, `emil-prototype`, `emil-design-eng`, `emil-design-foundations`, `emil-typography`, `emil-color`, `emil-surfaces`, `apple-design`, `pick-ui-library`, `emil-design-system-docs`
+   - Skills: `emil-product-thinking`, `emil-get-creative`, `ui-research`, `emil-prototype`, `emil-design-eng`, `emil-design-foundations`, `emil-typography`, `emil-color`, `emil-surfaces`, `apple-design`, `pick-ui-library`, `emil-design-system-docs`
    - Done when every later screen can take its tokens from `DESIGN.md`, and every text and background color pair passes a contrast check in each theme.
 2. **Vertical slice.** Build one core flow end to end, with real data and persistence.
    - Skills: `write-swift`, `emil-component-design`, `emil-forms-and-inputs`, `emil-build-a-tool`, `emil-animations`, `animate`, `animate-expo`, `gestures`
