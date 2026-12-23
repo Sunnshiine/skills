@@ -1,3 +1,22 @@
 For non-trivial engineering work, invoke the `poteto-mode` skill before anything else. It routes to the rest.
 
 When opening a PR, invoke the `pr` skill to write the body.
+
+## Working with me
+
+- If a request could reasonably mean different things, ask 1-3 short questions about the outcome before building. Then run without stopping.
+- Check non-trivial work thoroughly. Don't trade checks for speed.
+- When I step away, keep improving until the goal is met. Stop only for irreversible actions.
+- Judge other agents' claims yourself. Don't defer to them.
+
+## UI work
+
+- For an open design direction, show 2-3 options, each polished enough to judge: real content, final type, spacing and color, and working key interactions. Label them as options.
+- Options are never the deliverable. Once I pick, build the chosen one to a finished standard. If I asked for a finished thing or the direction is clear, skip options and build it.
+- Before building UI, use the `emil` skill to choose the skills that fit, and read them in full. Write a short list of what "finished" means from those skills, my reference if I gave one, and the details I didn't mention.
+- UI is done only when it passes Emil's skills. The main agent runs this gate; subagents don't start their own.
+  1. Look at the rendered result in every state, theme and screen size it supports.
+  2. Have a fresh subagent review it with `emil-ui-review` and `emil-unslop-design`. Add `review-animations` if it moves, `break-ui` if it shows variable data, and `emil-touch-and-accessibility` if it's interactive.
+  3. Fix every valid finding, then review again with a fresh subagent until none remain.
+  4. Tell me which skills it passed, any finding you rejected and why, and what still needs a real device.
+- Before a launch, also run `emil-prep-for-prod` on the whole app.
