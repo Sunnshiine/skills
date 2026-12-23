@@ -224,6 +224,23 @@ out=$(HOME=$home PATH=$stub_path "$clone/tools/install" --update 2>&1)
 check "--update off main logs that it skipped" contains "skipping update: $clone is on topic, not main" "$out"
 check "--update off main leaves the clone alone" test -d "$clone/skills/gamma"
 
+scenario moved
+mkdir -p "$home/.claude" "$home/dotfiles"
+printf 'top\n\n@/old/skills/config/global-instructions.md\n\nmiddle\n\n@/gone/worktree/config/global-instructions.md\n\n@~/other.md\n' >"$home/dotfiles/CLAUDE.md"
+ln -s ../dotfiles/CLAUDE.md "$home/.claude/CLAUDE.md"
+run >/dev/null
+check "an import from another checkout is replaced in place, and extras are dropped" same "$(cat "$home/.claude/CLAUDE.md")" "top
+
+@$repo/config/global-instructions.md
+
+middle
+
+@~/other.md"
+check "a symlinked CLAUDE.md stays a symlink" test -L "$home/.claude/CLAUDE.md"
+before=$(snapshot "$home")
+run >/dev/null
+check "a rerun after replacing imports changes nothing" same "$(snapshot "$home")" "$before"
+
 scenario unterminated
 mkdir -p "$home/.codex"
 printf 'before\n<!-- BEGIN skills repo global instructions (managed by tools/install) -->\nold\nmy later rules\n' >"$home/.codex/AGENTS.md"
