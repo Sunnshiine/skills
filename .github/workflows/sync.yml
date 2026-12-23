@@ -133,7 +133,9 @@ jobs:
             printf '::error::the resolver changed paths outside its scope:\n%s\n' "$outside"
             exit 1
           fi
-          xargs -a "$CONTEXT/changed.txt" -d '\n' -r git add -A --
+          # Paths the merge already staged are left out: git add fails on one that upstream deleted.
+          { git diff --name-only; git ls-files --others; } | sort -u >"$CONTEXT/unstaged.txt"
+          xargs -a "$CONTEXT/unstaged.txt" -d '\n' -r git add -A --
           xargs -a "$CONTEXT/deletions.txt" -d '\n' -r git rm -qf --ignore-unmatch --
           if [ -n "$(git diff --name-only)$(git ls-files --others)" ]; then
             echo "::error::unstaged or untracked changes remain after staging the resolution"
