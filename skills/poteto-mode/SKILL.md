@@ -86,12 +86,13 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Defaults for every `Task` call.** Run it in the background (in T3, see `references/t3.md`), with file pointers not inlined context, and an explicit model per role. The pstack settings file is `~/.agents/pstack-models.md` (Claude Code's `~/.claude/rules/pstack-models.md` only points there), whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn a general-purpose subagent. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), the hardest changes (cross-cutting design, gnarly concurrency, subtle algorithms) read `hardest tasks`, prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
+**Defaults for every `Task` call.** Run it in the background (in T3, see `references/t3.md`), with file pointers not inlined context, and an explicit model per role. The pstack settings file is `~/.agents/pstack-models.md` (Claude Code's `~/.claude/rules/pstack-models.md` only points there), whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn a general-purpose subagent. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`.
 
 - Code, prose, and judgment: `claude-opus-5-6` at xhigh effort.
-- Hardest changes: `claude-fable-5-2` at xhigh effort.
 - Trivial mechanical edits: `claude-opus-5-6` at high effort.
 - Diverse review and design panels: one runner each on Claude Opus, Fable, and Sonnet at high effort.
+
+**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.6 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
 **Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model. If your subagent tool rejects a model, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid model of the same family, then omit `model`. Say so.
 

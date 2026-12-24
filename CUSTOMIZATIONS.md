@@ -34,7 +34,7 @@
 - Drops Cursor cloud agents and VMs everywhere; every worker runs in its own local worktree.
 - Drops `cursor-team-kit` attributions; `deslop` is the local skill, `control-ui`/`control-cli` map to Playwright/CDP and tmux in Harness.
 - Non-negotiables open by deferring to the user's global instructions on asking first, design options, and the UI done gate.
-- Model defaults are `claude-opus-5-6` (hardest: `claude-fable-5-2`); drops the `grok` defaults, `-fast` slugs, fast-mode rules, Gemini seats, and the rule that Fable runs only by name or after two failed Opus runs.
+- Model defaults are `claude-opus-5-6`; drops the `grok` defaults, `-fast` slugs, fast-mode rules, and Gemini seats.
 - Reads model settings from `~/.agents/pstack-models.md` in every harness, and drops the prompt to rerun `/setup-pstack` when `# defaults: 3` is missing, because this repo manages that file.
 - `worker.md` defers to the user's global instructions, and `references/t3.md` kickoffs open with the `worker.md` line.
 - Autopilot-full owners are local worktree workers (T3 launched threads), and trails and agent records live in the root's `notes.md`.
@@ -44,7 +44,6 @@
 - Babysit names the structure fix (one entry per line, `merge=union`) when a conflict lands on an append point.
 - Verifiers (`references/t3.md`), eval judges, and second opinions run on a Claude model other than the author's, per the `# Providers` line in the pstack settings file.
 ## setup-pstack
-- Keeps the `hardest tasks` role, which upstream retired.
 - Written rule carries a `# Providers` line: Claude only for every role, Codex reserved for image generation.
 - Step 3(c) says the cross-judge excludes the parent's model, not its family.
 ## show-me-your-work
