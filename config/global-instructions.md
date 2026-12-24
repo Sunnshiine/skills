@@ -16,7 +16,7 @@ When opening a PR, invoke the `pr` skill to write the body.
 - Before building UI, use the `emil` skill to choose the skills that fit, and read them in full. Write a short list of what "finished" means from those skills, my reference if I gave one, and the details I didn't mention.
 - UI is done only when it passes Emil's skills. The main agent runs this gate; subagents don't start their own.
   1. Look at the rendered result in every state, theme and screen size it supports.
-  2. Have a fresh subagent review it with `emil-ui-review` and `emil-unslop-design`. Add `review-animations` if it moves, `break-ui` if it shows variable data, and `emil-touch-and-accessibility` if it's interactive.
+  2. Have a fresh subagent review it with `emil-ui-review` and `emil-unslop-design`. Add `emil-review-animations` if it moves, `emil-break-ui` if it shows variable data, and `emil-touch-and-accessibility` if it's interactive. The `emil` skill says where each one lives and which free version to use without the course.
   3. Fix every valid finding, then review again with a fresh subagent until none remain.
   4. Tell me which skills it passed, any finding you rejected and why, and what still needs a real device.
 - Before a launch, also run `emil-prep-for-prod` on the whole app.
