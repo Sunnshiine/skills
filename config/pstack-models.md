@@ -1,6 +1,6 @@
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model`). Alias entries in a panel list still count toward its fan-out.
-# Policy: Opus at medium for most roles. Fable at xhigh only for the hardest tasks. Synthesizers, judges, reviewers, and perf at high. Panels keep one Fable seat and one Sonnet seat (both high) for a second perspective.
+# Policy: Opus at medium for most roles. Fable outside a panel only when the user names it or two Opus xhigh runs of the same brief fail. Synthesizers, judges, reviewers, and perf at high. Panels keep one Fable seat and one Sonnet seat (both high) for a second perspective.
 # On Claude Code, pass the alias to the Agent tool: claude-opus-5-6 is `opus`, claude-sonnet-5-5 is `sonnet`, claude-fable-5-2 is `fable`. Pass the slug's effort suffix as the Agent `effort`.
 # Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a Claude model other than the author's (Opus, Fable, Sonnet) in a fresh context. Use Codex or GPT only for image generation, or when the user asks for another model family.
 # defaults: 3
@@ -10,7 +10,6 @@ bug-fix: claude-opus-5-6-medium
 perf-issue: claude-opus-5-6-high
 hillclimb: claude-opus-5-6-medium
 judgment and prose: claude-opus-5-6-medium
-hardest tasks: claude-fable-5-2-xhigh
 arena runners: claude-opus-5-6-medium, claude-fable-5-2-high, claude-sonnet-5-5-high
 arena cross-judge pool: claude-opus-5-6-high, claude-fable-5-2-high
 swarm workers: claude-opus-5-6-medium
