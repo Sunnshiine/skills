@@ -34,7 +34,7 @@ The prompt keeps the token out of your shell history. To replace a stored token,
 
 The script reads the token from Keychain and runs a pinned version of `@aiforui/install` for every agent it detects. Skills land in `~/.claude/skills` and `~/.codex/skills`, all named `emil-*`.
 
-To check the result, run `ls ~/.claude/skills | grep '^emil-'`. It lists 28 skills, plus `emil-design-eng` from this repo.
+To check the result, run `ls ~/.claude/skills | grep '^emil-'`. It lists 46 course skills, plus `emil-design-eng` from this repo.
 
 To update the skills, rerun `tools/install-course-skills`.
 
