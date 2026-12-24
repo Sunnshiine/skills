@@ -35,7 +35,8 @@
 - Adds `references/t3.md`: T3 tools for spawning (launched threads only for merge-bound PR owners, `delegate_task` for the rest), kickoffs, supervising, `/loop` as `schedule_task`, and PR watching.
 - Drops Cursor cloud agents and VMs everywhere; every worker runs in its own local worktree.
 - Drops `cursor-team-kit` attributions; `deslop` is the local skill, `control-ui`/`control-cli` map to Playwright/CDP and tmux in Harness.
-- Model defaults are `claude-opus-5-5` (hardest: `claude-fable-5-1`); drops the `grok` defaults, `-fast` slugs, and fast-mode rules.
+- Non-negotiables open by deferring to the user's global instructions on asking first, design options, and the UI done gate.
+- Model defaults are `claude-opus-5-6` (hardest: `claude-fable-5-2`); drops the `grok` defaults, `-fast` slugs, and fast-mode rules.
 - Orchestrate keeps state in a worktree `notes.md` and covers a chief-of-staff chat: every request goes to an owner subagent (a T3 thread only for a merge-bound PR owner) that runs the routed playbook or named skill; in T3 it runs an Autopilot-full root layer itself.
 - Autopilot-full owners are local worktree workers (T3 launched threads), and trails and agent records live in the root's `notes.md`.
 - Harness maps Cursor terms in routed skills (`swarm`, `show-me-your-work`, `ketchup`) to local equivalents.
