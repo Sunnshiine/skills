@@ -122,8 +122,7 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Autopilot-design, Orchestrate, Animation pass, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Autopilot-design, Animation pass, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
 
 - **Autopilot-design** builds a whole app or product UI from design direction to a release build with Emil's skills. Use it instead of **figure-it-out** for that work.
-- **Orchestrate** is one long-running coordinator chat that delegates every request to an owner: a multi-day program of many PRs, or a chief-of-staff chat. Use it instead of **figure-it-out** for that work. A single task to finish in this chat routes to its own playbook.
 - **Animation pass** adds motion to an existing UI.

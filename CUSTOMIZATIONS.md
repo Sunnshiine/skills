@@ -27,7 +27,6 @@
 - Autopilot-stack step 2 checks and carries through `catchup` instead of an unconditional rebase onto the parent.
 - Babysit confirms a conflict with `catchup check` before reporting it.
 - Shipping step 3 compares verdicts with `catchup carry` instead of a bare `git patch-id`.
-- Orchestrate runs `catchup radar` after each merge and messages only the owners it names.
 - Playbooks call `catchup` by its installed path, `~/.claude/skills/poteto-mode/scripts/catchup`.
 - `catchup` usage says to push before the `rerecord` line, since `rerecord-snapshots` needs HEAD on origin.
 - Harness section covers only T3 Code, Claude Code, and Codex on this machine; Cursor, Pi, and OpenCode mappings dropped.
@@ -37,16 +36,13 @@
 - Non-negotiables open by deferring to the user's global instructions on asking first, design options, and the UI done gate.
 - Model defaults are `claude-opus-5-6` (hardest: `claude-fable-5-2`); drops the `grok` defaults, `-fast` slugs, fast-mode rules, Gemini seats, and the rule that Fable runs only by name or after two failed Opus runs.
 - Reads model settings from `~/.agents/pstack-models.md` in every harness, and drops the prompt to rerun `/setup-pstack` when `# defaults: 3` is missing, because this repo manages that file.
-- Keeps the Orchestrate playbook, which upstream deleted, because `references/t3.md` and chief-of-staff chats use it.
 - `worker.md` defers to the user's global instructions, and `references/t3.md` kickoffs open with the `worker.md` line.
-- Orchestrate keeps state in a worktree `notes.md` and covers a chief-of-staff chat: every request goes to an owner subagent (a T3 thread only for a merge-bound PR owner) that runs the routed playbook or named skill; in T3 it runs an Autopilot-full root layer itself.
 - Autopilot-full owners are local worktree workers (T3 launched threads), and trails and agent records live in the root's `notes.md`.
 - Harness maps Cursor terms in routed skills (`swarm`, `show-me-your-work`, `ketchup`) to local equivalents.
 - `references/t3.md` has owners use `watch_pull_request` instead of babysit's `watch-pr` drive under `/loop`.
 - `/loop 1h` heartbeats become "an hourly `/loop`" mapped per harness.
-- Orchestrate cuts work into small units, runs broad sweeps alone, and never holds a verified PR to batch it.
 - Babysit names the structure fix (one entry per line, `merge=union`) when a conflict lands on an append point.
-- Verifiers (Orchestrate, `references/t3.md`), eval judges, second opinions, and Orchestrate's tool-error retries run on a Claude model other than the author's, per the `# Providers` line in the pstack settings file.
+- Verifiers (`references/t3.md`), eval judges, and second opinions run on a Claude model other than the author's, per the `# Providers` line in the pstack settings file.
 ## setup-pstack
 - Keeps the `hardest tasks` role, which upstream retired.
 - Written rule carries a `# Providers` line: Claude only for every role, Codex reserved for image generation.
