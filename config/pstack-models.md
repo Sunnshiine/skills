@@ -3,6 +3,7 @@
 # Policy: Opus at medium for most roles. Fable at xhigh only for the hardest tasks. Synthesizers, judges, reviewers, and perf at high. Panels keep one Fable seat and one Sonnet seat (both high) for a second perspective.
 # On Claude Code, pass the alias to the Agent tool: claude-opus-5-6 is `opus`, claude-sonnet-5-5 is `sonnet`, claude-fable-5-2 is `fable`. Pass the slug's effort suffix as the Agent `effort`.
 # Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a Claude model other than the author's (Opus, Fable, Sonnet) in a fresh context. Use Codex or GPT only for image generation, or when the user asks for another model family.
+# defaults: 3
 # budget: small (medium)
 feature, refactoring: claude-opus-5-6-medium
 bug-fix: claude-opus-5-6-medium
@@ -10,14 +11,7 @@ perf-issue: claude-opus-5-6-high
 hillclimb: claude-opus-5-6-medium
 judgment and prose: claude-opus-5-6-medium
 hardest tasks: claude-fable-5-2-xhigh
-how explorer: claude-opus-5-6-medium
-how explainer: claude-opus-5-6-medium
-why investigators: claude-opus-5-6-medium
-why synthesizer: claude-opus-5-6-high
-reflect tooling: claude-opus-5-6-medium
-reflect judgment, divergent, synthesizer: claude-opus-5-6-high
 arena runners: claude-opus-5-6-medium, claude-fable-5-2-high, claude-sonnet-5-5-high
 arena cross-judge pool: claude-opus-5-6-high, claude-fable-5-2-high
 swarm workers: claude-opus-5-6-medium
-architect runners: claude-opus-5-6-medium, claude-fable-5-2-high, claude-sonnet-5-5-high
 interrogate reviewers: claude-opus-5-6-high, claude-fable-5-2-high
