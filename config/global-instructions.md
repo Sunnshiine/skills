@@ -9,6 +9,15 @@ When opening a PR, invoke the `pr` skill to write the body.
 - When I step away, keep improving until the goal is met. Stop only for irreversible actions.
 - Judge other agents' claims yourself. Don't defer to them.
 
+## Shared Mac
+
+Many agents build and test on this Mac at once. Run every check you need, and don't pay for it twice.
+
+- A simulator lease is expensive: every release deletes the device and boots a new one, 200 to 330 CPU-seconds. For a series of runs, take one lease, pass its UDID to each run, and release it after the last. Lease again when a check needs a clean device.
+- Compile first, lease second. Don't hold a simulator while you wait for a build slot.
+- Run a fuzzer, prover, mutation run, or browser sweep through `hostgate run` when `hostgate` is installed, and cap its workers at 4.
+- Set the timeout above the suite's usual length before you start it, and write its full output to a log file, so that a run never has to be repeated for its output.
+
 ## UI work
 
 - For an open design direction, show 2-3 options, each polished enough to judge: real content, final type, spacing and color, and working key interactions. Label them as options.
