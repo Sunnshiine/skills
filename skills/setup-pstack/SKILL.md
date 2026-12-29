@@ -73,7 +73,7 @@ alwaysApply: true
 ---
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn a general-purpose subagent). Alias entries in a panel list still count toward its fan-out.
-# Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a Claude model other than the author's (Opus, Fable, Sonnet) in a fresh context. Use Codex or GPT only for image generation, or when the user asks for another model family.
+# Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a fresh context, not from a different model. A lone verifier, reviewer, or second opinion runs on Opus 5.6 at high effort, also when Opus wrote the work. Fable takes a panel seat, or runs when the user names it. Use Codex or GPT only for image generation, or when the user asks for another model family.
 # defaults: 3
 # budget: large (xhigh)
 feature, refactoring: claude-opus-5-5-xhigh-fast
@@ -93,7 +93,7 @@ Outside Cursor, write the values mapped with Model values outside Cursor. Add on
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model` and spawn a general-purpose subagent). Alias entries in a panel list still count toward its fan-out.
 # A value `<model> <effort>`, such as `opus high`, is the subagent tool's model and effort. Pass both on every spawn.
-# Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a Claude model other than the author's (Opus, Fable, Sonnet) in a fresh context. Use Codex or GPT only for image generation, or when the user asks for another model family.
+# Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a fresh context, not from a different model. A lone verifier, reviewer, or second opinion runs on Opus 5.6 at high effort, also when Opus wrote the work. Fable takes a panel seat, or runs when the user names it. Use Codex or GPT only for image generation, or when the user asks for another model family.
 # defaults: 3
 # budget: large (xhigh)
 feature, refactoring: opus xhigh

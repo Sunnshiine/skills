@@ -2,7 +2,7 @@
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the subagent `model`). Alias entries in a panel list still count toward its fan-out.
 # Policy: Opus at medium for most roles. Fable outside a panel only when the user names it or two Opus xhigh runs of the same brief fail. Synthesizers, judges, reviewers, and perf at high. Panels keep one Fable seat and one Sonnet seat (both high) for a second perspective.
 # On Claude Code, pass the alias to the Agent tool: claude-opus-5-6 is `opus`, claude-sonnet-5-5 is `sonnet`, claude-fable-5-2 is `fable`. Pass the slug's effort suffix as the Agent `effort`.
-# Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a Claude model other than the author's (Opus, Fable, Sonnet) in a fresh context. Use Codex or GPT only for image generation, or when the user asks for another model family.
+# Providers: Claude only. Codex is a $20 plan reserved for image generation. Every verifier, reviewer, judge, panel seat, and second opinion runs on Claude. Independence comes from a fresh context, not from a different model. A lone verifier, reviewer, or second opinion runs on Opus 5.6 at high effort, also when Opus wrote the work. Fable takes a panel seat, or runs when the user names it. Use Codex or GPT only for image generation, or when the user asks for another model family.
 # defaults: 3
 # budget: small (medium)
 feature, refactoring: claude-opus-5-6-medium
