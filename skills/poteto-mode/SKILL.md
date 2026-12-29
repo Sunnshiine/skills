@@ -114,6 +114,7 @@ pstack runs on this machine in T3 Code, Claude Code, or Codex. Read this skill, 
 - **Control skills.** `control-ui` (browser, Electron, web) and `control-cli` (CLIs, TUIs) name the job of driving the real surface yourself. Drive web and Electron with Playwright or a CDP browser, and CLIs and TUIs with tmux or a PTY.
 - **Routed skills written for Cursor.** Read `Task` as your subagent tool, a cloud agent or VM as a local worktree, `agent-transcripts/` as the Transcripts bullet, `create-skill` as the **writing-for-agents** skill, and "another vendor's model" as a Claude model other than the author's.
 - **`/loop`.** A heartbeat that re-runs a prompt on an interval. Claude Code has it built in. T3 uses `schedule_task` (see `references/t3.md`). Codex waits between checks with a timed shell command.
+- **Todolist.** The `todolist tool` means `TodoWrite` in Claude Code, or your harness's task-list tool. Without one, keep the checklist in your reply and update it at each phase.
 
 ## Writing the reply
 

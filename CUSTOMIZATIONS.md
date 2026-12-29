@@ -24,6 +24,7 @@
 - Autopilot-full step 4 carries a rebased verdict with no verifier when `catchup carry` says `carry`, citing its range-diff proof.
 - Autopilot-full step 5 drops the merge-prep rebase; the owner tests the merge result on the trunk SHA it lands on and merges with no new head, rechecking if trunk moved before `gh pr merge`.
 - Autopilot-full step 6 has the root run `catchup radar` after each merge and message only the owners it names, instead of freezing merges.
+- Harness-mapping section is trimmed to this machine's harnesses (Claude Code, Codex, T3); the Todolist bullet keeps only Claude Code.
 - Autopilot-stack step 2 checks and carries through `catchup` instead of an unconditional rebase onto the parent.
 - Babysit confirms a conflict with `catchup check` before reporting it.
 - Shipping step 3 compares verdicts with `catchup carry` instead of a bare `git patch-id`.
