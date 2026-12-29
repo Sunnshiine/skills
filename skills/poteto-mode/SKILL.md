@@ -94,9 +94,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.6 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model. If your subagent tool rejects a model, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid model of the same family, then omit `model`. Say so.
+**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. A lone verifier or reviewer runs on Opus at high effort in a fresh context, whichever model wrote the work. If your subagent tool rejects a model, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid model of the same family, then omit `model`. Say so.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on a different Claude model (see the `# Providers` line in the pstack settings file).
+You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt to a fresh Opus subagent (see the `# Providers` line in the pstack settings file).
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 
@@ -112,7 +112,7 @@ pstack runs on this machine in T3 Code, Claude Code, or Codex. Read this skill, 
 - **Skill folders.** Project: `.claude/skills/` (Claude Code), `.agents/skills/` (Codex). User: `~/.claude/skills/`, `~/.codex/skills/`, `~/.agents/skills/`.
 - **Questions.** `AskQuestion` means `AskUserQuestion` in Claude Code. Without it, ask in chat with numbered options.
 - **Control skills.** `control-ui` (browser, Electron, web) and `control-cli` (CLIs, TUIs) name the job of driving the real surface yourself. Drive web and Electron with Playwright or a CDP browser, and CLIs and TUIs with tmux or a PTY.
-- **Routed skills written for Cursor.** Read `Task` as your subagent tool, a cloud agent or VM as a local worktree, `agent-transcripts/` as the Transcripts bullet, `create-skill` as the **writing-for-agents** skill, and "another vendor's model" as a Claude model other than the author's.
+- **Routed skills written for Cursor.** Read `Task` as your subagent tool, a cloud agent or VM as a local worktree, `agent-transcripts/` as the Transcripts bullet, `create-skill` as the **writing-for-agents** skill, and "another vendor's model" as a Claude model other than yours.
 - **`/loop`.** A heartbeat that re-runs a prompt on an interval. Claude Code has it built in. T3 uses `schedule_task` (see `references/t3.md`). Codex waits between checks with a timed shell command.
 - **Todolist.** The `todolist tool` means `TodoWrite` in Claude Code, or your harness's task-list tool. Without one, keep the checklist in your reply and update it at each phase.
 
