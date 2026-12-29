@@ -43,9 +43,9 @@
 - `references/t3.md` has owners use `watch_pull_request` instead of babysit's `watch-pr` drive under `/loop`.
 - `/loop 1h` heartbeats become "an hourly `/loop`" mapped per harness.
 - Babysit names the structure fix (one entry per line, `merge=union`) when a conflict lands on an append point.
-- Lone verifiers, reviewers, and second opinions run on a fresh Opus at high effort, whichever model wrote the work, per the `# Providers` line in the pstack settings file. Eval judges run on a Claude model other than the parent's.
+- Lone verifiers, reviewers, and second opinions run on a fresh Opus at high effort, whichever model wrote the work, per the `# Providers` line in the pstack settings file. This replaces upstream's "Verification always runs on the `swarm workers` model". Eval judges run on a Claude model other than the parent's.
 ## setup-pstack
-- Written rule carries a `# Providers` line: Claude only for every role, Codex reserved for image generation.
+- Written rule carries a `# Providers` line: Claude only for every role, Codex reserved for image generation, lone reviews on a fresh Opus, Arena and eval judges on a model other than the parent's.
 - Step 3(c) says the cross-judge excludes the parent's model, not its family.
 ## show-me-your-work
 - Trail reviewer is a fresh Opus subagent, per the `# Providers` line.
