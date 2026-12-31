@@ -22,6 +22,8 @@ Many agents build and test on this Mac at once. Run every check you need, and do
 ## UI work
 
 - For an open design direction, show 2-3 options, each polished enough to judge: real content, final type, spacing and color, and working key interactions. Label them as options.
+- A prototype reaches me as soon as the one thing it asks about works on the device I'll use. Do one quick check, say what is rough, and leave the full checks for the real build. Ask one question per round.
+- Every prototype link comes with context: what changed since the last one, what to try, what is rough or untested, and whether to open it on a phone or a MacBook.
 - Options are never the deliverable. Once I pick, build the chosen one to a finished standard. If I asked for a finished thing or the direction is clear, skip options and build it.
 - Before building UI, use the `emil` skill to choose the skills that fit, and read them in full. Write a short list of what "finished" means from those skills, my reference if I gave one, and the details I didn't mention.
 - UI is done only when it passes Emil's skills. The main agent runs this gate; subagents don't start their own.
